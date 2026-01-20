@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    body{
+       display: flex;
+       height: 100vh;
+       justify-content:center;
+       align-items: center;
+       background-color: #f1f5f9;
+
+    }
+    .stopwatch{
+     background: white;
+     padding: 30px;
+     border-radius: 20px;
+     box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+     text-align: center;
+     width: 260px;
+
+    }
+
+    #display{
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: blue;
+    }
+   button{
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+   }
+   .start{  background: #22c55e;color: white;}
+    .Stop{  background: #ef4444;color: white;}
+     .reset{  background: #3b82f6;color: white;}
+
+   </style>
+
+
+
+</head>
+<body>
+
+    <div class="stopwatch">
+        <div id="display">00:00:00</div>
+        <button class="start"  onclick="start()">Start</button>
+        <button class="Stop" onclick="stop()">Stop</button>
+        <button class="reset"  onclick="reset()">Rest</button>
+    </div>
+
+<script>
+let sec=0
+let min=0
+let hours=0
+let timer=null
+
+function displayTime(){
+        let h=hours<10 ? "0"+hours:hours
+        let m= min<10 ? "0"+min:min
+        let s= sec<10 ? "0"+sec:sec
+
+    document.getElementById('display').innerText=h+":"+m+":"+s
+}
+
+function start(){
+  if(timer!==null)   return;
+  timer=setInterval(function(){
+     sec++
+    if(sec===60){
+       sec=0
+       min++
+
+    }
+
+    if(min===60){
+      min=0
+      hours++
+
+
+    }
+
+     displayTime()
+  },1000)
+  
+}
+
+function stop(){
+clearInterval(timer)
+timer=null
+
+}
+
+function  reset(){
+stop()
+sec=0
+min=0
+hours=0
+displayTime()
+
+
+}
+
+
+</script>
+
+    
+</body>
+</html>

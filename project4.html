@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <style>
+  body{
+       display: flex;
+       height: 100vh;
+       justify-content:center;
+       align-items: center;
+       background-color: #f1f5f9;
+
+    }
+    .clock{
+
+        background: white;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+
+  </style>
+
+
+</head>
+<body>
+    <div class="clock" id="clock">00:00:00</div>
+
+    <script>
+    
+
+
+function  update_clock(){
+let d=new Date();
+    let h=d.getHours()
+    let m=d.getMinutes();
+    let s=d.getSeconds()
+    let timezone="AM"
+
+    if(h>=12){
+      timezone="PM"
+      if (h>12) h-=12
+
+    }
+
+    document.getElementById('clock').innerText=h+":"+m+":"+s+ " "+timezone
+
+}
+
+setInterval(update_clock,1000)
+
+    </script>
+    
+</body>
+</html>

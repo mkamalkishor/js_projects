@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  body{
+   background-color: white;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 100vh;
+
+  }
+.calc-card{
+    max-width: 320px;
+    background-color:#ffffff;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border:1px solid rgba(255, 255,255, 0.1)
+}
+.dispay-value{
+   color: #0f172a;
+   font-size: 2.5rem;
+   font-weight: 300;
+   letter-spacing: -2px;
+   border: none;
+   padding: 10px;
+   min-height: 24px;
+   text-align: right;
+   background: transparent;
+   outline: none;
+   width: 100%;
+}
+.btn-grid{
+   display: grid;
+   grid-template-columns: repeat(4,1fr);
+   gap: 15px;
+   
+}
+
+button{
+ aspect-ratio: 1/1;
+ border: none;
+ border-radius: 25px;
+ background-color: #f3f4f6;
+ color: #0f172a;
+ font-size: 1.4rem;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.2s ease;
+     
+}
+button:hover{
+    background-color:#e5e7eb;
+}
+
+.operator{
+   color: #38bdf8; 
+}
+.equal_to{
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 700;
+}
+.span-two{
+    grid-column: span 2;
+    aspect-ratio: auto;
+}
+
+
+
+</style>
+
+
+
+</head>
+
+
+</head>
+<body>
+    <div class="calc-card">
+         <input type="text" class="dispay-value" disabled id="displayvalue">
+         <div class="btn-grid">
+            <button class="operator" onclick="clearAll()">AC</button>
+            <button class="operator"  onclick="delete_value()">Del</button>
+            <button class="operator" onclick="setOperator('+')">+</button>
+            <button class="operator" onclick="setOperator('*')">*</button>
+            
+            <button onclick="setNumber(7)">7</button>
+             <button onclick="setNumber(8)">8</button>
+              <button onclick="setNumber(9)">9</button>
+              <button class="operator"onclick="setOperator('/')" >/</button>
+               
+            <button onclick="setNumber(4)">4</button>
+             <button onclick="setNumber(5)">5</button>
+              <button onclick="setNumber(6)">6</button>
+              <button class="operator" onclick="setOperator('-')">-</button>
+
+              <button onclick="setNumber(1)">1</button>
+             <button onclick="setNumber(2)">2</button>
+              <button onclick="setNumber(3)">3</button>
+              <button class="operator" onclick="setOperator('%')">%</button>
+
+
+              <button class="span-two">0</button>
+              <button>.</button>
+              <button class="equal_to" onclick="calculate()">=</button>
+    
+
+         </div>
+
+    </div>
+
+    <script>
+   let num1="";
+   let num2="";
+   let operator="";
+   function setNumber(val){
+   if(operator===""){
+     num1+=val
+   }else{
+    num2+=val
+   }
+   updateDisplay()
+   }
+    
+   function setOperator(op){
+    if (num1===""){
+     return;
+    }
+    operator=op
+    updateDisplay()
+
+   }
+
+
+   function updateDisplay(){
+   document.getElementById('displayvalue').value=num1+operator+num2
+
+   }
+
+   function calculate(){
+    //alert('hi')
+   let n1=parseFloat(num1);
+   let n2=parseFloat(num2);
+   let result=0
+   if (operator==="+")   result=n1+n2;
+   else if (operator==="-")  result=n1-n2;
+    else if (operator==="*")  result=n1*n2;
+     else if (operator==="/")  result=n1/n2;
+      else if (operator==="%")  result=n1*n2/100;
+       console.log(result)
+      document.getElementById('displayvalue').value=result
+     num1=result.toString()
+      num2="";  
+      operator="";
+     
+
+   }
+
+   function clearAll(){
+    num1=""
+    num2=""
+    operator=""
+    document.getElementById('displayvalue').value="";
+
+   }
+
+  function delete_value(){
+   if(num2!==""){
+    num2=num2.slice(0,-1)
+
+   }else if(operator != ""){
+    operator=""
+   }else if(num1!=""){
+    num1=num1.slice(0,-1)
+   
+   }
+   updateDisplay()
+  }
+
+    </script>
+    
+</body>
+</html>
